@@ -1,0 +1,82 @@
+{
+	"id": "a9480ee2-bdc4-4c5f-a887-bb0a9807bb30",
+	"name": "Automation Exercise - QA",
+	"values": [
+		{
+			"key": "baseUrl",
+			"value": "https://automationexercise.com/api",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "email",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "password",
+			"value": "",
+			"type": "secret",
+			"enabled": true
+		},
+		{
+			"key": "userId",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "searchProduct",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "register_response_code",
+			"value": "",
+			"type": "any",
+			"enabled": true
+		},
+		{
+			"key": "register_message",
+			"value": "",
+			"type": "any",
+			"enabled": true
+		},
+		{
+			"key": "logged_email",
+			"value": "",
+			"type": "any",
+			"enabled": true
+		},
+		{
+			"key": "userName",
+			"value": "",
+			"type": "any",
+			"enabled": true
+		},
+		{
+			"key": "firstName",
+			"value": "",
+			"type": "any",
+			"enabled": true
+		},
+		{
+			"key": "lastName",
+			"value": "",
+			"type": "any",
+			"enabled": true
+		},
+		{
+			"key": "keyword",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		}
+	],
+	"color": null,
+	"_postman_variable_scope": "environment",
+	"_postman_exported_at": "2026-05-17T04:03:41.718Z",
+	"_postman_exported_using": "Postman/11.97.0"
+}

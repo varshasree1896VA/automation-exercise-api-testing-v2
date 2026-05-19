@@ -1,0 +1,1755 @@
+{
+  "info": {
+    "_postman_id": "7932ecc1-e14f-4f54-a77e-24901a21b520",
+    "name": "Automation Exercise API - QA Project",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "47150908",
+    "_collection_link": "https://go.postman.co/collection/47150908-7932ecc1-e14f-4f54-a77e-24901a21b520?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Authentication Flow",
+      "item": [
+        {
+          "name": "Register User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "\r",
+                  "const response = pm.response.json();\r",
+                  "\r",
+                  "/* =========================\r",
+                  "   1. STATUS CODE VALIDATION\r",
+                  "========================= */\r",
+                  "pm.test(\"Status code is 200 or 201\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+                  "});\r",
+                  "\r",
+                  "/* =========================\r",
+                  "   2. RESPONSE TIME VALIDATION\r",
+                  "========================= */\r",
+                  "pm.test(\"Response time is less than 2000ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+                  "});\r",
+                  "\r",
+                  "/* =========================\r",
+                  "   3. RESPONSE BODY TYPE CHECK\r",
+                  "========================= */\r",
+                  "pm.test(\"responseCode is number\", function () {\r",
+                  "    pm.expect(typeof response.responseCode).to.eql(\"number\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"message is string\", function () {\r",
+                  "    pm.expect(typeof response.message).to.eql(\"string\");\r",
+                  "});\r",
+                  "\r",
+                  "/* =========================\r",
+                  "   4. BUSINESS VALIDATION\r",
+                  "========================= */\r",
+                  "pm.test(\"Response code is 201\", function () {\r",
+                  "    pm.expect(response.responseCode).to.eql(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Success message validation\", function () {\r",
+                  "    pm.expect(response.message).to.eql(\"User created!\");\r",
+                  "});\r",
+                  "\r",
+                  "/* =========================\r",
+                  "   5. RESPONSE STRUCTURE VALIDATION\r",
+                  "========================= */\r",
+                  "pm.test(\"Response has required keys\", function () {\r",
+                  "    pm.expect(response).to.have.property(\"responseCode\");\r",
+                  "    pm.expect(response).to.have.property(\"message\");\r",
+                  "});\r",
+                  "\r",
+                  "/* =========================\r",
+                  "   6. NULL SAFETY CHECK (OPTIONAL)\r",
+                  "========================= */\r",
+                  "pm.test(\"No critical fields are null\", function () {\r",
+                  "    pm.expect(response.responseCode).to.not.be.null;\r",
+                  "    pm.expect(response.message).to.not.be.null;\r",
+                  "});\r",
+                  "\r",
+                  "/* =========================\r",
+                  "   7. HEADER VALIDATION (CONTRACT CHECK)\r",
+                  "========================= */\r",
+                  "pm.test(\"Content-Type header exists\", function () {\r",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.exist;\r",
+                  "});\r",
+                  "\r",
+                  "/* =========================\r",
+                  "   8. ENVIRONMENT VARIABLE STORAGE\r",
+                  "   (FOR CHAINING LOGIN / NEXT APIs)\r",
+                  "========================= */\r",
+                  "\r",
+                  "// store response values\r",
+                  "pm.environment.set(\"register_response_code\", response.responseCode);\r",
+                  "pm.environment.set(\"register_message\", response.message);\r",
+                  "\r",
+                  "// optional debug logs\r",
+                  "console.log(\"Registered Email:\", pm.environment.get(\"email\"));\r",
+                  "console.log(\"Register Response:\", response);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const email = \"qa_\" + Date.now() + \"@test.com\";\r",
+                  "\r",
+                  "pm.environment.set(\"email\", email);\r",
+                  "pm.environment.set(\"password\", \"Test@123\");"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "value": "User",
+                  "type": "text",
+                  "uuid": "14be1cb1-0678-4d28-a169-20cffc6390e8"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "type": "text",
+                  "uuid": "9d576d7a-a19b-41c7-9937-abf61e4913a2"
+                },
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "text",
+                  "uuid": "5d19a471-92e4-4bb0-930e-dea8ea655c3d"
+                },
+                {
+                  "key": "title",
+                  "value": "Mr",
+                  "type": "text",
+                  "uuid": "31490080-c7fa-442d-af9b-0c2bbe688e07"
+                },
+                {
+                  "key": "birth_date",
+                  "value": "01",
+                  "type": "text",
+                  "uuid": "0b52638f-3f25-4795-9921-2638ad170f41"
+                },
+                {
+                  "key": "birth_month",
+                  "value": "01",
+                  "type": "text",
+                  "uuid": "1efa6412-4d8e-4df4-bcd7-9b759bdf79f7"
+                },
+                {
+                  "key": "birth_year",
+                  "value": "1987",
+                  "type": "text",
+                  "uuid": "4847dfe9-bc7e-476a-8d8a-d4a154ab3b38"
+                },
+                {
+                  "key": "firstname",
+                  "value": "user",
+                  "type": "text",
+                  "uuid": "abd40a66-7b66-43cb-8921-3a7e766a14b9"
+                },
+                {
+                  "key": "lastname",
+                  "value": "user",
+                  "type": "text",
+                  "uuid": "8a3d8f03-512d-46a9-a2bd-6a5f6ac08576"
+                },
+                {
+                  "key": "address1",
+                  "value": "11111 Random Street",
+                  "type": "text",
+                  "uuid": "cda60d3b-11c9-42bc-8a68-1c7ceec043aa"
+                },
+                {
+                  "key": "country",
+                  "value": "USA",
+                  "type": "text",
+                  "uuid": "802fa517-b6e5-437d-9727-5c1a692f4151"
+                },
+                {
+                  "key": "zipcode",
+                  "value": "20136",
+                  "type": "text",
+                  "uuid": "f1fac7f0-88b2-41d8-8375-715982533fcd"
+                },
+                {
+                  "key": "state",
+                  "value": "VA",
+                  "type": "text",
+                  "uuid": "d28803a0-0bed-42d1-90ba-49781f92fc3d"
+                },
+                {
+                  "key": "city",
+                  "value": "Bristow",
+                  "type": "text",
+                  "uuid": "4077cf2c-5fec-4242-8f3b-49ddfbe301ab"
+                },
+                {
+                  "key": "mobile_number",
+                  "value": "1111110002",
+                  "type": "text",
+                  "uuid": "dcbb833d-69d6-40eb-a657-18bf92a307e4"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/createAccount",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "createAccount"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login Valid",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// ===============================\r",
+                  "// API 7: POST To Verify Login\r",
+                  "// URL: https://automationexercise.com/api/verifyLogin\r",
+                  "// ===============================\r",
+                  "\r",
+                  "\r",
+                  "// -------------------------------\r",
+                  "// 1. Status Code Check\r",
+                  "// -------------------------------\r",
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// -------------------------------\r",
+                  "// 2. Response Time Check\r",
+                  "// -------------------------------\r",
+                  "pm.test(\"Response time is less than 2000ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// -------------------------------\r",
+                  "// 3. Response is Valid JSON\r",
+                  "// -------------------------------\r",
+                  "pm.test(\"Response is valid JSON\", function () {\r",
+                  "    pm.expect(() => pm.response.json()).to.not.throw();\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// Parse response once\r",
+                  "const jsonData = pm.response.json();\r",
+                  "\r",
+                  "\r",
+                  "// -------------------------------\r",
+                  "// 4. Response Body Validation\r",
+                  "// Expected:\r",
+                  "// { \"responseCode\": 200, \"message\": \"User exists!\" }\r",
+                  "// -------------------------------\r",
+                  "pm.test(\"responseCode is 200\", function () {\r",
+                  "    pm.expect(jsonData.responseCode).to.eql(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Message is correct\", function () {\r",
+                  "    pm.expect(jsonData.message).to.eql(\"User exists!\");\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// -------------------------------\r",
+                  "// 5. Data Type Validation\r",
+                  "// -------------------------------\r",
+                  "pm.test(\"responseCode is number\", function () {\r",
+                  "    pm.expect(jsonData.responseCode).to.be.a(\"number\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"message is string\", function () {\r",
+                  "    pm.expect(jsonData.message).to.be.a(\"string\");\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// -------------------------------\r",
+                  "// 6. Header Validation\r",
+                  "// -------------------------------\r",
+                  "pm.test(\"Content-Type header exists\", function () {\r",
+                  "    pm.response.to.have.header(\"Content-Type\");\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// -------------------------------\r",
+                  "// 7. Contract Observation (Warning only)\r",
+                  "// -------------------------------\r",
+                  "console.warn(\"API returns text/html header but response body is JSON\");\r",
+                  "\r",
+                  "\r",
+                  "// -------------------------------\r",
+                  "// 8. Save data for chaining (optional)\r",
+                  "// -------------------------------\r",
+                  "pm.environment.set(\"logged_email\", pm.environment.get(\"email\"));"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "type": "text",
+                  "uuid": "b614adee-fb42-4669-b787-d9458e4635d3"
+                },
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "text",
+                  "uuid": "b4b8348f-3a52-46d4-a00b-9e65dff992f7"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/verifyLogin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "verifyLogin"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login Invalid",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "\r",
+                  "// ===============================\r",
+                  "// API 10: Invalid Login\r",
+                  "// ===============================\r",
+                  "\r",
+                  "\r",
+                  "// 1. HTTP Status (IMPORTANT FIX)\r",
+                  "pm.test(\"HTTP status is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// 2. Response time\r",
+                  "pm.test(\"Response time < 2000ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// 3. JSON validation\r",
+                  "pm.test(\"Response is valid JSON\", function () {\r",
+                  "    pm.expect(() => pm.response.json()).to.not.throw();\r",
+                  "});\r",
+                  "\r",
+                  "const jsonData = pm.response.json();\r",
+                  "\r",
+                  "\r",
+                  "// 4. Business validation\r",
+                  "pm.test(\"responseCode is 404\", function () {\r",
+                  "    pm.expect(jsonData.responseCode).to.eql(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Message is User not found!\", function () {\r",
+                  "    pm.expect(jsonData.message).to.eql(\"User not found!\");\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// 5. Type checks\r",
+                  "pm.test(\"responseCode is number\", function () {\r",
+                  "    pm.expect(jsonData.responseCode).to.be.a(\"number\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"message is string\", function () {\r",
+                  "    pm.expect(jsonData.message).to.be.a(\"string\");\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// 6. Header check\r",
+                  "pm.test(\"Content-Type header exists\", function () {\r",
+                  "    pm.response.to.have.header(\"Content-Type\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "type": "text",
+                  "uuid": "b614adee-fb42-4669-b787-d9458e4635d3"
+                },
+                {
+                  "key": "password",
+                  "value": "wrongUser",
+                  "type": "text",
+                  "uuid": "b4b8348f-3a52-46d4-a00b-9e65dff992f7"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/verifyLogin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "verifyLogin"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login Missing Email parameter",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "\r",
+                  "// ===============================\r",
+                  "// API 8: POST Login WITHOUT Email\r",
+                  "// ===============================\r",
+                  "\r",
+                  "\r",
+                  "// -------------------------------\r",
+                  "// 1. HTTP Status Check\r",
+                  "// -------------------------------\r",
+                  "pm.test(\"HTTP status is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// -------------------------------\r",
+                  "// 2. Response Time Check\r",
+                  "// -------------------------------\r",
+                  "pm.test(\"Response time is less than 2000ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// -------------------------------\r",
+                  "// 3. JSON Validation\r",
+                  "// -------------------------------\r",
+                  "pm.test(\"Response is valid JSON\", function () {\r",
+                  "    pm.expect(() => pm.response.json()).to.not.throw();\r",
+                  "});\r",
+                  "\r",
+                  "const jsonData = pm.response.json();\r",
+                  "\r",
+                  "\r",
+                  "// -------------------------------\r",
+                  "// 4. Response Body Validation\r",
+                  "// Expected:\r",
+                  "// { \"responseCode\": 400, \"message\": \"Bad request...\" }\r",
+                  "// -------------------------------\r",
+                  "pm.test(\"responseCode is 400\", function () {\r",
+                  "    pm.expect(jsonData.responseCode).to.eql(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Message is correct for missing email/password\", function () {\r",
+                  "    pm.expect(jsonData.message).to.eql(\r",
+                  "        \"Bad request, email or password parameter is missing in POST request.\"\r",
+                  "    );\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// -------------------------------\r",
+                  "// 5. Data Type Validation\r",
+                  "// -------------------------------\r",
+                  "pm.test(\"responseCode is number\", function () {\r",
+                  "    pm.expect(jsonData.responseCode).to.be.a(\"number\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"message is string\", function () {\r",
+                  "    pm.expect(jsonData.message).to.be.a(\"string\");\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// -------------------------------\r",
+                  "// 6. Header Validation\r",
+                  "// -------------------------------\r",
+                  "pm.test(\"Content-Type header exists\", function () {\r",
+                  "    pm.response.to.have.header(\"Content-Type\");\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// -------------------------------\r",
+                  "// 7. Debug Log\r",
+                  "// -------------------------------\r",
+                  "console.log(\"Missing email parameter test executed successfully\");"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "text",
+                  "uuid": "b4b8348f-3a52-46d4-a00b-9e65dff992f7"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/verifyLogin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "verifyLogin"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login Edge Case - Long Password",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "\r",
+                  "// ===============================\r",
+                  "// API: Login Long Password Edge Case\r",
+                  "// ===============================\r",
+                  "\r",
+                  "\r",
+                  "// -------------------------------\r",
+                  "// 1. HTTP Status Check\r",
+                  "// -------------------------------\r",
+                  "pm.test(\"HTTP status is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// -------------------------------\r",
+                  "// 2. Response Time Check\r",
+                  "// -------------------------------\r",
+                  "pm.test(\"Response time is less than 2000ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// -------------------------------\r",
+                  "// 3. JSON Validation\r",
+                  "// -------------------------------\r",
+                  "pm.test(\"Response is valid JSON\", function () {\r",
+                  "    pm.expect(() => pm.response.json()).to.not.throw();\r",
+                  "});\r",
+                  "\r",
+                  "const jsonData = pm.response.json();\r",
+                  "\r",
+                  "\r",
+                  "// -------------------------------\r",
+                  "// 4. Response Body Validation\r",
+                  "// Expected:\r",
+                  "// { \"responseCode\": 404, \"message\": \"User not found!\" }\r",
+                  "// -------------------------------\r",
+                  "pm.test(\"responseCode is 404\", function () {\r",
+                  "    pm.expect(jsonData.responseCode).to.eql(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Message is correct for long password\", function () {\r",
+                  "    pm.expect(jsonData.message).to.eql(\"User not found!\");\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// -------------------------------\r",
+                  "// 5. Data Type Validation\r",
+                  "// -------------------------------\r",
+                  "pm.test(\"responseCode is number\", function () {\r",
+                  "    pm.expect(jsonData.responseCode).to.be.a(\"number\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"message is string\", function () {\r",
+                  "    pm.expect(jsonData.message).to.be.a(\"string\");\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// -------------------------------\r",
+                  "// 6. Header Validation\r",
+                  "// -------------------------------\r",
+                  "pm.test(\"Content-Type header exists\", function () {\r",
+                  "    pm.response.to.have.header(\"Content-Type\");\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// -------------------------------\r",
+                  "// 7. Debug Log\r",
+                  "// -------------------------------\r",
+                  "console.log(\"Edge case long password test executed successfully\");"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "type": "text",
+                  "uuid": "b4b8348f-3a52-46d4-a00b-9e65dff992f7"
+                },
+                {
+                  "key": "password",
+                  "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "type": "text",
+                  "uuid": "e490a9aa-d473-448d-a637-2100e9625399"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/verifyLogin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "verifyLogin"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "User  Flow",
+      "item": [
+        {
+          "name": "get user details by email",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const responseJson = pm.response.json();\r",
+                  "\r",
+                  "/* ---------------------------\r",
+                  "   1. Status Code Validation\r",
+                  "----------------------------*/\r",
+                  "pm.test(\"HTTP status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "/* ---------------------------\r",
+                  "   2. Response Time Validation\r",
+                  "----------------------------*/\r",
+                  "pm.test(\"Response time is under 3 seconds\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(3000);\r",
+                  "});\r",
+                  "\r",
+                  "/* ---------------------------\r",
+                  "   3. Response Structure Check\r",
+                  "----------------------------*/\r",
+                  "pm.test(\"Response body is valid JSON object\", function () {\r",
+                  "    pm.expect(responseJson).to.be.an(\"object\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"User object exists\", function () {\r",
+                  "    pm.expect(responseJson.user).to.exist;\r",
+                  "});\r",
+                  "\r",
+                  "/* ---------------------------\r",
+                  "   4. API-Level Validation\r",
+                  "   (Automation Exercise uses responseCode inside JSON)\r",
+                  "----------------------------*/\r",
+                  "pm.test(\"responseCode should be 200\", function () {\r",
+                  "    pm.expect(responseJson.responseCode).to.eql(200);\r",
+                  "});\r",
+                  "\r",
+                  "/* ---------------------------\r",
+                  "   5. Data Validation\r",
+                  "----------------------------*/\r",
+                  "pm.test(\"Email matches environment variable\", function () {\r",
+                  "    pm.expect(responseJson.user.email)\r",
+                  "        .to.eql(pm.environment.get(\"email\"));\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"User ID should be valid number\", function () {\r",
+                  "    pm.expect(responseJson.user.id).to.be.a(\"number\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"User name should be a string\", function () {\r",
+                  "    pm.expect(responseJson.user.name).to.be.a(\"string\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Country should exist\", function () {\r",
+                  "    pm.expect(responseJson.user.country).to.exist;\r",
+                  "});\r",
+                  "\r",
+                  "/* ---------------------------\r",
+                  "   6. Key Fields Validation\r",
+                  "----------------------------*/\r",
+                  "pm.test(\"Required fields are present\", function () {\r",
+                  "    pm.expect(responseJson.user).to.have.property(\"id\");\r",
+                  "    pm.expect(responseJson.user).to.have.property(\"name\");\r",
+                  "    pm.expect(responseJson.user).to.have.property(\"email\");\r",
+                  "    pm.expect(responseJson.user).to.have.property(\"first_name\");\r",
+                  "    pm.expect(responseJson.user).to.have.property(\"last_name\");\r",
+                  "});\r",
+                  "\r",
+                  "/* ---------------------------\r",
+                  "   7. Environment Variables Storage\r",
+                  "   (for chaining APIs)\r",
+                  "----------------------------*/\r",
+                  "pm.environment.set(\"userId\", responseJson.user.id);\r",
+                  "pm.environment.set(\"userName\", responseJson.user.name);\r",
+                  "pm.environment.set(\"firstName\", responseJson.user.first_name);\r",
+                  "pm.environment.set(\"lastName\", responseJson.user.last_name);\r",
+                  "\r",
+                  "/* ---------------------------\r",
+                  "   8. Header Validation\r",
+                  "----------------------------*/\r",
+                  "pm.test(\"Content-Type header exists\", function () {\r",
+                  "    pm.expect(pm.response.headers.has(\"Content-Type\")).to.be.true;\r",
+                  "});\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/getUserDetailByEmail?email={{email}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "getUserDetailByEmail"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "{{email}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const responseJson = pm.response.json();\r",
+                  "\r",
+                  "/* ---------------------------\r",
+                  "   1. Status Code Validation\r",
+                  "----------------------------*/\r",
+                  "pm.test(\"HTTP status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "/* ---------------------------\r",
+                  "   2. Response Time Validation\r",
+                  "----------------------------*/\r",
+                  "pm.test(\"Response time is less than 3 seconds\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(3000);\r",
+                  "});\r",
+                  "\r",
+                  "/* ---------------------------\r",
+                  "   3. Response Structure Validation\r",
+                  "----------------------------*/\r",
+                  "pm.test(\"Response is a valid object\", function () {\r",
+                  "    pm.expect(responseJson).to.be.an(\"object\");\r",
+                  "});\r",
+                  "\r",
+                  "/* ---------------------------\r",
+                  "   4. Response Code Validation (API-level)\r",
+                  "----------------------------*/\r",
+                  "pm.test(\"responseCode is 200\", function () {\r",
+                  "    pm.expect(responseJson.responseCode).to.eql(200);\r",
+                  "});\r",
+                  "\r",
+                  "/* ---------------------------\r",
+                  "   5. Message Validation\r",
+                  "----------------------------*/\r",
+                  "pm.test(\"Success message is correct\", function () {\r",
+                  "    pm.expect(responseJson.message).to.eql(\"User updated!\");\r",
+                  "});\r",
+                  "\r",
+                  "/* ---------------------------\r",
+                  "   6. Basic Safety Check\r",
+                  "----------------------------*/\r",
+                  "pm.test(\"Response contains required fields\", function () {\r",
+                  "    pm.expect(responseJson).to.have.property(\"responseCode\");\r",
+                  "    pm.expect(responseJson).to.have.property(\"message\");\r",
+                  "});\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "value": "User",
+                  "type": "text",
+                  "uuid": "b21a413d-3cd0-4ceb-add7-4d9242352a68"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "type": "text",
+                  "uuid": "d6f94919-64c0-4754-a7fc-12e411b88d17"
+                },
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "text",
+                  "uuid": "1839a169-cd93-4056-aa0b-fb3741788d8d"
+                },
+                {
+                  "key": "title",
+                  "value": "Mr",
+                  "type": "text",
+                  "uuid": "48d6a98d-2b2b-4481-9d8f-4393fbc9f356"
+                },
+                {
+                  "key": "birth_date",
+                  "value": "01",
+                  "type": "text",
+                  "uuid": "615d0489-ed18-40ab-a349-2ec508e04cb6"
+                },
+                {
+                  "key": "birth_month",
+                  "value": "01",
+                  "type": "text",
+                  "uuid": "b09ba12e-c98d-48c5-820c-09eae0d46e43"
+                },
+                {
+                  "key": "birth_year",
+                  "value": "1987",
+                  "type": "text",
+                  "uuid": "a316cf32-1a70-4455-9b13-df04449941c0"
+                },
+                {
+                  "key": "firstname",
+                  "value": "user",
+                  "type": "text",
+                  "uuid": "2c5e11cb-9d34-4750-9d84-4814b81801ae"
+                },
+                {
+                  "key": "lastname",
+                  "value": "user",
+                  "type": "text",
+                  "uuid": "ec2e81d0-8747-46cc-9a0c-b6798700a283"
+                },
+                {
+                  "key": "company",
+                  "value": "QA Automation Company",
+                  "type": "text",
+                  "uuid": "14120fc7-cfa2-4c1d-9d64-5e6609bd8b0e"
+                },
+                {
+                  "key": "address1",
+                  "value": "11111 Random Street",
+                  "type": "text",
+                  "uuid": "e4002889-8184-443f-ba59-348e5fe16a71"
+                },
+                {
+                  "key": "address2",
+                  "value": "\" \"",
+                  "type": "text",
+                  "uuid": "f0d33764-8022-4e31-958a-08a8e6a8cba2"
+                },
+                {
+                  "key": "country",
+                  "value": "USA",
+                  "type": "text",
+                  "uuid": "cd5f52ad-d483-40f8-a12b-6150038584af"
+                },
+                {
+                  "key": "state",
+                  "value": "VA",
+                  "type": "text",
+                  "uuid": "446a7f67-fcf0-4286-b747-1de38bb8c399"
+                },
+                {
+                  "key": "city",
+                  "value": "Bristow",
+                  "type": "text",
+                  "uuid": "ca86c8ed-6902-4fb3-b54f-111f2f5399d4"
+                },
+                {
+                  "key": "zipcode",
+                  "value": "20136",
+                  "type": "text",
+                  "uuid": "7095f7f1-eb5d-44f6-ac7e-ccf3b8874991"
+                },
+                {
+                  "key": "",
+                  "value": "",
+                  "type": "text",
+                  "uuid": "9fca313e-05b5-4a01-be2f-e43646d70e73"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/updateAccount",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "updateAccount"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get user details after update",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const responseJson = pm.response.json();\r",
+                  "\r",
+                  "/* ---------------------------\r",
+                  "   1. Status Code Validation\r",
+                  "----------------------------*/\r",
+                  "pm.test(\"HTTP status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "/* ---------------------------\r",
+                  "   2. Response Time Validation\r",
+                  "----------------------------*/\r",
+                  "pm.test(\"Response time is under 3 seconds\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(3000);\r",
+                  "});\r",
+                  "\r",
+                  "/* ---------------------------\r",
+                  "   3. Response Structure Check\r",
+                  "----------------------------*/\r",
+                  "pm.test(\"Response body is valid JSON object\", function () {\r",
+                  "    pm.expect(responseJson).to.be.an(\"object\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"User object exists\", function () {\r",
+                  "    pm.expect(responseJson.user).to.exist;\r",
+                  "});\r",
+                  "\r",
+                  "/* ---------------------------\r",
+                  "   4. API-Level Validation\r",
+                  "   (Automation Exercise uses responseCode inside JSON)\r",
+                  "----------------------------*/\r",
+                  "pm.test(\"responseCode should be 200\", function () {\r",
+                  "    pm.expect(responseJson.responseCode).to.eql(200);\r",
+                  "});\r",
+                  "\r",
+                  "/* ---------------------------\r",
+                  "   5. Data Validation\r",
+                  "----------------------------*/\r",
+                  "pm.test(\"Email matches environment variable\", function () {\r",
+                  "    pm.expect(responseJson.user.email)\r",
+                  "        .to.eql(pm.environment.get(\"email\"));\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"User ID should be valid number\", function () {\r",
+                  "    pm.expect(responseJson.user.id).to.be.a(\"number\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"User name should be a string\", function () {\r",
+                  "    pm.expect(responseJson.user.name).to.be.a(\"string\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Country should exist\", function () {\r",
+                  "    pm.expect(responseJson.user.country).to.exist;\r",
+                  "});\r",
+                  "\r",
+                  "/* ---------------------------\r",
+                  "   6. Key Fields Validation\r",
+                  "----------------------------*/\r",
+                  "pm.test(\"Required fields are present\", function () {\r",
+                  "    pm.expect(responseJson.user).to.have.property(\"id\");\r",
+                  "    pm.expect(responseJson.user).to.have.property(\"name\");\r",
+                  "    pm.expect(responseJson.user).to.have.property(\"email\");\r",
+                  "    pm.expect(responseJson.user).to.have.property(\"first_name\");\r",
+                  "    pm.expect(responseJson.user).to.have.property(\"last_name\");\r",
+                  "});\r",
+                  "\r",
+                  "/* ---------------------------\r",
+                  "   7. Environment Variables Storage\r",
+                  "   (for chaining APIs)\r",
+                  "----------------------------*/\r",
+                  "pm.environment.set(\"userId\", responseJson.user.id);\r",
+                  "pm.environment.set(\"userName\", responseJson.user.name);\r",
+                  "pm.environment.set(\"firstName\", responseJson.user.first_name);\r",
+                  "pm.environment.set(\"lastName\", responseJson.user.last_name);\r",
+                  "\r",
+                  "/* ---------------------------\r",
+                  "   8. Header Validation\r",
+                  "----------------------------*/\r",
+                  "pm.test(\"Content-Type header exists\", function () {\r",
+                  "    pm.expect(pm.response.headers.has(\"Content-Type\")).to.be.true;\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Company updated successfully\", function () {\r",
+                  "    //const responseJson = pm.response.json();\r",
+                  "    pm.expect(responseJson.user.company).to.eql(\"QA Automation Company\");\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/getUserDetailByEmail?email={{email}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "getUserDetailByEmail"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "{{email}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const responseJson = pm.response.json();\r",
+                  "\r",
+                  "/* ---------------------------\r",
+                  "   1. Status Code Validation\r",
+                  "----------------------------*/\r",
+                  "pm.test(\"HTTP status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "/* ---------------------------\r",
+                  "   2. Response Time Validation\r",
+                  "----------------------------*/\r",
+                  "pm.test(\"Response time is under 3 seconds\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(3000);\r",
+                  "});\r",
+                  "\r",
+                  "/* ---------------------------\r",
+                  "   3. Response Structure Validation\r",
+                  "----------------------------*/\r",
+                  "pm.test(\"Response is a valid object\", function () {\r",
+                  "    pm.expect(responseJson).to.be.an(\"object\");\r",
+                  "});\r",
+                  "\r",
+                  "/* ---------------------------\r",
+                  "   4. API Response Code Validation\r",
+                  "----------------------------*/\r",
+                  "pm.test(\"responseCode is 200\", function () {\r",
+                  "    pm.expect(responseJson.responseCode).to.eql(200);\r",
+                  "});\r",
+                  "\r",
+                  "/* ---------------------------\r",
+                  "   5. Message Validation\r",
+                  "----------------------------*/\r",
+                  "pm.test(\"Account deleted message is correct\", function () {\r",
+                  "    pm.expect(responseJson.message).to.eql(\"Account deleted!\");\r",
+                  "});\r",
+                  "\r",
+                  "/* ---------------------------\r",
+                  "   6. Required Fields Check\r",
+                  "----------------------------*/\r",
+                  "pm.test(\"Response contains required fields\", function () {\r",
+                  "    pm.expect(responseJson).to.have.property(\"responseCode\");\r",
+                  "    pm.expect(responseJson).to.have.property(\"message\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "type": "text",
+                  "uuid": "d6f94919-64c0-4754-a7fc-12e411b88d17"
+                },
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "text",
+                  "uuid": "1839a169-cd93-4056-aa0b-fb3741788d8d"
+                },
+                {
+                  "key": "",
+                  "value": "",
+                  "type": "text",
+                  "uuid": "9fca313e-05b5-4a01-be2f-e43646d70e73"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/deleteAccount",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "deleteAccount"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Product Flow",
+      "item": [
+        {
+          "name": "Get Products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const responseJson = pm.response.json();\r",
+                  "\r",
+                  "\r",
+                  "// =======================================\r",
+                  "// 1. HTTP Status Code Validation\r",
+                  "// =======================================\r",
+                  "\r",
+                  "pm.test(\"HTTP status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// =======================================\r",
+                  "// 2. Response Time Validation\r",
+                  "// =======================================\r",
+                  "\r",
+                  "pm.test(\"Response time is less than 2000ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// =======================================\r",
+                  "// 3. Response Body is JSON\r",
+                  "// =======================================\r",
+                  "\r",
+                  "pm.test(\"Response body is JSON\", function () {\r",
+                  "    pm.response.to.be.json;\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// =======================================\r",
+                  "// 4. ResponseCode Validation\r",
+                  "// =======================================\r",
+                  "\r",
+                  "pm.test(\"responseCode is 200\", function () {\r",
+                  "    pm.expect(responseJson.responseCode).to.eql(200);\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// =======================================\r",
+                  "// 5. Products Array Exists\r",
+                  "// =======================================\r",
+                  "\r",
+                  "pm.test(\"Products array exists\", function () {\r",
+                  "    pm.expect(responseJson.products).to.exist;\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// =======================================\r",
+                  "// 6. Products is an Array\r",
+                  "// =======================================\r",
+                  "\r",
+                  "pm.test(\"Products is an array\", function () {\r",
+                  "    pm.expect(responseJson.products).to.be.an(\"array\");\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// =======================================\r",
+                  "// 7. Products Array is Not Empty\r",
+                  "// =======================================\r",
+                  "\r",
+                  "pm.test(\"Products array is not empty\", function () {\r",
+                  "    pm.expect(responseJson.products.length).to.be.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// =======================================\r",
+                  "// 8. Validate Product Schema\r",
+                  "// =======================================\r",
+                  "\r",
+                  "pm.test(\"Each product contains required fields and correct datatypes\", function () {\r",
+                  "\r",
+                  "    responseJson.products.forEach((product) => {\r",
+                  "\r",
+                  "        // Required fields\r",
+                  "        pm.expect(product).to.have.property(\"id\");\r",
+                  "        pm.expect(product).to.have.property(\"name\");\r",
+                  "        pm.expect(product).to.have.property(\"price\");\r",
+                  "        pm.expect(product).to.have.property(\"brand\");\r",
+                  "        pm.expect(product).to.have.property(\"category\");\r",
+                  "\r",
+                  "        // Datatype validations\r",
+                  "        pm.expect(product.id).to.be.a(\"number\");\r",
+                  "        pm.expect(product.name).to.be.a(\"string\");\r",
+                  "        pm.expect(product.price).to.be.a(\"string\");\r",
+                  "        pm.expect(product.brand).to.be.a(\"string\");\r",
+                  "\r",
+                  "        // Nested object validations\r",
+                  "        pm.expect(product.category).to.have.property(\"category\");\r",
+                  "        pm.expect(product.category).to.have.property(\"usertype\");\r",
+                  "\r",
+                  "        // Nested datatype validations\r",
+                  "        pm.expect(product.category.category).to.be.a(\"string\");\r",
+                  "\r",
+                  "        pm.expect(product.category.usertype)\r",
+                  "            .to.have.property(\"usertype\");\r",
+                  "\r",
+                  "        pm.expect(product.category.usertype.usertype)\r",
+                  "            .to.be.a(\"string\");\r",
+                  "\r",
+                  "    });\r",
+                  "\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// =======================================\r",
+                  "// 9. Validate First Product Name\r",
+                  "// =======================================\r",
+                  "\r",
+                  "pm.test(\"First product name is Blue Top\", function () {\r",
+                  "\r",
+                  "    pm.expect(responseJson.products[0].name)\r",
+                  "        .to.eql(\"Blue Top\");\r",
+                  "\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "value": "User",
+                  "type": "text",
+                  "uuid": "b21a413d-3cd0-4ceb-add7-4d9242352a68"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "type": "text",
+                  "uuid": "d6f94919-64c0-4754-a7fc-12e411b88d17"
+                },
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "text",
+                  "uuid": "1839a169-cd93-4056-aa0b-fb3741788d8d"
+                },
+                {
+                  "key": "title",
+                  "value": "Mr",
+                  "type": "text",
+                  "uuid": "48d6a98d-2b2b-4481-9d8f-4393fbc9f356"
+                },
+                {
+                  "key": "birth_date",
+                  "value": "01",
+                  "type": "text",
+                  "uuid": "615d0489-ed18-40ab-a349-2ec508e04cb6"
+                },
+                {
+                  "key": "birth_month",
+                  "value": "01",
+                  "type": "text",
+                  "uuid": "b09ba12e-c98d-48c5-820c-09eae0d46e43"
+                },
+                {
+                  "key": "birth_year",
+                  "value": "1987",
+                  "type": "text",
+                  "uuid": "a316cf32-1a70-4455-9b13-df04449941c0"
+                },
+                {
+                  "key": "firstname",
+                  "value": "user",
+                  "type": "text",
+                  "uuid": "2c5e11cb-9d34-4750-9d84-4814b81801ae"
+                },
+                {
+                  "key": "lastname",
+                  "value": "user",
+                  "type": "text",
+                  "uuid": "ec2e81d0-8747-46cc-9a0c-b6798700a283"
+                },
+                {
+                  "key": "company",
+                  "value": "QA Automation Company",
+                  "type": "text",
+                  "uuid": "14120fc7-cfa2-4c1d-9d64-5e6609bd8b0e"
+                },
+                {
+                  "key": "address1",
+                  "value": "11111 Random Street",
+                  "type": "text",
+                  "uuid": "e4002889-8184-443f-ba59-348e5fe16a71"
+                },
+                {
+                  "key": "address2",
+                  "value": "\" \"",
+                  "type": "text",
+                  "uuid": "f0d33764-8022-4e31-958a-08a8e6a8cba2"
+                },
+                {
+                  "key": "country",
+                  "value": "USA",
+                  "type": "text",
+                  "uuid": "cd5f52ad-d483-40f8-a12b-6150038584af"
+                },
+                {
+                  "key": "state",
+                  "value": "VA",
+                  "type": "text",
+                  "uuid": "446a7f67-fcf0-4286-b747-1de38bb8c399"
+                },
+                {
+                  "key": "city",
+                  "value": "Bristow",
+                  "type": "text",
+                  "uuid": "ca86c8ed-6902-4fb3-b54f-111f2f5399d4"
+                },
+                {
+                  "key": "zipcode",
+                  "value": "20136",
+                  "type": "text",
+                  "uuid": "7095f7f1-eb5d-44f6-ac7e-ccf3b8874991"
+                },
+                {
+                  "key": "",
+                  "value": "",
+                  "type": "text",
+                  "uuid": "9fca313e-05b5-4a01-be2f-e43646d70e73"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/productsList",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productsList"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const responseJson = pm.response.json();\r",
+                  "\r",
+                  "const keyword = pm.environment.get(\"keyword\"); // tshirt or top\r",
+                  "\r",
+                  "\r",
+                  "// =======================================\r",
+                  "// 1. HTTP Status Code\r",
+                  "// =======================================\r",
+                  "\r",
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// =======================================\r",
+                  "// 2. Response Time\r",
+                  "// =======================================\r",
+                  "\r",
+                  "pm.test(\"Response time is less than 2000ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// =======================================\r",
+                  "// 3. Response is JSON\r",
+                  "// =======================================\r",
+                  "\r",
+                  "pm.test(\"Response is JSON\", function () {\r",
+                  "    pm.response.to.be.json;\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// =======================================\r",
+                  "// 4. responseCode validation\r",
+                  "// =======================================\r",
+                  "\r",
+                  "pm.test(\"responseCode is 200\", function () {\r",
+                  "    pm.expect(responseJson.responseCode).to.eql(200);\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// =======================================\r",
+                  "// 5. Products array exists\r",
+                  "// =======================================\r",
+                  "\r",
+                  "pm.test(\"Products array exists\", function () {\r",
+                  "    pm.expect(responseJson.products).to.exist;\r",
+                  "    pm.expect(responseJson.products).to.be.an(\"array\");\r",
+                  "    pm.expect(responseJson.products.length).to.be.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// =======================================\r",
+                  "// 6. Schema validation\r",
+                  "// =======================================\r",
+                  "\r",
+                  "pm.test(\"Each product has required fields\", function () {\r",
+                  "\r",
+                  "    responseJson.products.forEach((product) => {\r",
+                  "\r",
+                  "        pm.expect(product).to.have.property(\"id\");\r",
+                  "        pm.expect(product).to.have.property(\"name\");\r",
+                  "        pm.expect(product).to.have.property(\"price\");\r",
+                  "        pm.expect(product).to.have.property(\"brand\");\r",
+                  "        pm.expect(product).to.have.property(\"category\");\r",
+                  "\r",
+                  "        pm.expect(product.id).to.be.a(\"number\");\r",
+                  "        pm.expect(product.name).to.be.a(\"string\");\r",
+                  "\r",
+                  "    });\r",
+                  "\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// =======================================\r",
+                  "// 7. Keyword validation (T-SHIRT / TOPS)\r",
+                  "// =======================================\r",
+                  "\r",
+                  "pm.test(\"All products are relevant to search keyword\", function () {\r",
+                  "\r",
+                  "    responseJson.products.forEach((product) => {\r",
+                  "\r",
+                  "        pm.expect(\r",
+                  "            product.name.toLowerCase()\r",
+                  "        ).to.include(keyword.toLowerCase());\r",
+                  "\r",
+                  "    });\r",
+                  "\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "search_product",
+                  "value": "{{keyword}}",
+                  "type": "text",
+                  "uuid": "98aa4183-866a-40fd-a91f-800e0280403e"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/searchProduct",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "searchProduct"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "search without search-product parameter",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const responseJson = pm.response.json();\r",
+                  "\r",
+                  "\r",
+                  "// =======================================\r",
+                  "// 1. HTTP Status Code Validation\r",
+                  "// =======================================\r",
+                  "\r",
+                  "pm.test(\"HTTP status code is 200\", function () {\r",
+                  "\r",
+                  "    // Automation Exercise returns HTTP 200\r",
+                  "    // even for business errors\r",
+                  "\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// =======================================\r",
+                  "// 2. Response Time Validation\r",
+                  "// =======================================\r",
+                  "\r",
+                  "pm.test(\"Response time is less than 2000ms\", function () {\r",
+                  "\r",
+                  "    pm.expect(pm.response.responseTime)\r",
+                  "        .to.be.below(2000);\r",
+                  "\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// =======================================\r",
+                  "// 3. Response Body is JSON\r",
+                  "// =======================================\r",
+                  "\r",
+                  "pm.test(\"Response body is JSON\", function () {\r",
+                  "\r",
+                  "    pm.response.to.be.json;\r",
+                  "\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// =======================================\r",
+                  "// 4. responseCode Validation\r",
+                  "// =======================================\r",
+                  "\r",
+                  "pm.test(\"responseCode is 400\", function () {\r",
+                  "\r",
+                  "    pm.expect(responseJson.responseCode)\r",
+                  "        .to.eql(400);\r",
+                  "\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// =======================================\r",
+                  "// 5. Error Message Validation\r",
+                  "// =======================================\r",
+                  "\r",
+                  "pm.test(\"Correct error message is displayed\", function () {\r",
+                  "\r",
+                  "    pm.expect(responseJson.message)\r",
+                  "        .to.eql(\r",
+                  "            \"Bad request, search_product parameter is missing in POST request.\"\r",
+                  "        );\r",
+                  "\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// =======================================\r",
+                  "// 6. Response Contains Message Field\r",
+                  "// =======================================\r",
+                  "\r",
+                  "pm.test(\"Response contains message field\", function () {\r",
+                  "\r",
+                  "    pm.expect(responseJson)\r",
+                  "        .to.have.property(\"message\");\r",
+                  "\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "// =======================================\r",
+                  "// 7. Datatype Validation\r",
+                  "// =======================================\r",
+                  "\r",
+                  "pm.test(\"responseCode is number and message is string\", function () {\r",
+                  "\r",
+                  "    pm.expect(responseJson.responseCode)\r",
+                  "        .to.be.a(\"number\");\r",
+                  "\r",
+                  "    pm.expect(responseJson.message)\r",
+                  "        .to.be.a(\"string\");\r",
+                  "\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": []
+            },
+            "url": {
+              "raw": "{{baseUrl}}/searchProduct",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "searchProduct"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
